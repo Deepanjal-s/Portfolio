@@ -96,4 +96,45 @@ export const CASE_STUDIES = [
     ],
     href: 'https://github.com/Deepanjal-s/memory-recall-bench/tree/main/results#re-ranking-precision-at-small-budgets-all-479-kaggle-gpu',
   },
+  {
+    id: 'packing-negative',
+    title: 'Recall went up, answers did not',
+    context: 'Negative result on LongMemEval (479 questions) with a Qwen3-4B reader.',
+    problem:
+      'Changing how the context is packed (dropping the recent-message window) raised all-evidence recall at 4k from 72.9% to 83.1%. The open question was whether the model would answer better.',
+    method: [
+      'Ran judged answer accuracy on the same 479 questions before and after the change',
+      'Compared answers question by question with a sign test',
+      'Repeated the run at an 8k budget (62.6% → 62.0%)',
+      'Lesson: recall is not accuracy; measure the answers',
+    ],
+    results: [
+      { value: '72.9% → 83.1%', label: 'all-evidence recall at 4k' },
+      { value: '64.3% → 63.3%', label: 'answer accuracy at 4k' },
+      { value: '34 / 39', label: 'fixed / broken (p=0.64)' },
+    ],
+    href: 'https://dev.to/deepanjal_shukla/i-gave-my-chatbot-4x-more-memory-it-answered-no-better-g04',
+    hrefLabel: 'Read the write-up',
+    links: [{ label: 'Benchmark code and data', href: 'https://github.com/Deepanjal-s/memory-recall-bench' }],
+  },
+  {
+    id: 'arktype-1726',
+    title: 'Fixing ISO-8601 date validation in arktype',
+    context: 'Open-source contribution to arktype, a TypeScript validation library.',
+    problem:
+      'string.date.iso accepted days that do not exist, and .parse rolled them into the next month (issue #1726).',
+    method: [
+      'Reproduced the bug and found the cause: the ISO regex only bounded the day to 01–31',
+      'Wrote per-month day ranges with a leap-year check into the regex, so the JSON Schema pattern still works',
+      'Added tests that failed before the fix and ran an exhaustive fuzz of the new regex',
+      'The maintainer merged the fix upstream as a co-authored commit',
+    ],
+    results: [
+      { value: '#1726', label: 'issue fixed' },
+      { value: 'c4cab7a', label: 'co-authored commit, Nov 2026' },
+      { value: '3.0.0 beta', label: 'shipped in' },
+    ],
+    href: 'https://github.com/arktypeio/arktype/issues/1726',
+    hrefLabel: 'See the issue',
+  },
 ]

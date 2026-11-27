@@ -59,8 +59,13 @@ function CaseStudy({ study, delay }) {
         ))}
       </ol>
       <a className="services-card-cta" href={study.href} target="_blank" rel="noreferrer">
-        Full write-up and data
+        {study.hrefLabel || 'Full write-up and data'}
       </a>
+      {study.links?.map((l) => (
+        <a key={l.href} className="services-card-sample" href={l.href} target="_blank" rel="noreferrer">
+          {l.label} →
+        </a>
+      ))}
     </Reveal>
   )
 }
