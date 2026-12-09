@@ -18,13 +18,15 @@ function HeroImage() {
             <img
               src={profileImage.src}
               alt={profileImage.alt}
+              width={profileImage.width}
+              height={profileImage.height}
+              fetchPriority="high"
               className="hero-image"
               onError={() => setHasError(true)}
             />
           )}
         </div>
       </div>
-      <p className="hero-image-caption">NIT Sikkim · Computer Science</p>
     </div>
   )
 }

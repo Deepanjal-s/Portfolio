@@ -2,109 +2,78 @@
 @import "tailwindcss" reference;
 
 .projects-section {
-  @apply relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8;
+  @apply mx-auto max-w-6xl px-4 pt-14 pb-20 sm:px-6 sm:pt-20 sm:pb-28 lg:px-8;
 }
 
-.projects-orb {
-  @apply pointer-events-none absolute rounded-full blur-3xl;
-}
-
-.projects-orb--one {
-  @apply -left-28 top-1/3 h-96 w-96 bg-violet-400/20 dark:bg-violet-700/10;
-}
-
-/* Bento: featured full-width banner card + 3-col grid */
-.projects-bento {
-  @apply mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3;
+.projects-featured {
+  @apply grid gap-5 md:grid-cols-2;
 }
 
 .projects-card {
-  @apply relative flex flex-col overflow-hidden rounded-3xl border border-gray-200/80 bg-white/80 backdrop-blur transition-all duration-500 hover:-translate-y-2 dark:border-white/10 dark:bg-white/[0.04];
+  @apply flex min-w-0 flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm dark:border-white/10 dark:bg-gray-900;
 }
 
-.projects-card--featured {
-  @apply mb-6 md:flex-row;
+/* Leave room for the focus ring inside the card's rounded border. */
+.projects-card :focus-visible {
+  outline-offset: 1px;
 }
 
-/* ---- Gradient banner ---- */
-.projects-banner {
-  @apply relative flex h-40 items-center justify-center overflow-hidden sm:h-44;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+.projects-card--lead {
+  @apply md:col-span-2 md:grid md:grid-cols-[0.85fr_1.15fr];
 }
 
-.projects-card--featured .projects-banner {
-  @apply h-52 md:h-auto md:min-h-[16rem] md:w-[42%] md:shrink-0;
+.projects-comparison {
+  @apply flex min-h-56 flex-col justify-center bg-accent-50 p-6 text-accent-950 sm:p-8 dark:bg-accent-950 dark:text-white;
 }
 
-.projects-card--accent .projects-banner {
-  @apply bg-gradient-to-br from-accent-500 via-accent-600 to-violet-700;
-}
-.projects-card--violet .projects-banner {
-  @apply bg-gradient-to-br from-violet-500 via-purple-600 to-fuchsia-700;
-}
-.projects-card--fuchsia .projects-banner {
-  @apply bg-gradient-to-br from-fuchsia-500 via-pink-600 to-rose-700;
-}
-.projects-card--sky .projects-banner {
-  @apply bg-gradient-to-br from-sky-500 via-blue-600 to-accent-700;
+.projects-comparison figcaption {
+  @apply font-display text-lg font-bold;
 }
 
-.projects-card:hover .projects-banner {
-  transform: scale(1.06);
+.projects-comparison-row {
+  @apply mt-3 grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 text-sm;
 }
 
-.projects-card--featured:hover .projects-banner {
-  transform: none;
+.projects-comparison-row strong {
+  @apply font-bold tabular-nums;
 }
 
-.projects-banner-glyph {
-  @apply font-display text-7xl font-extrabold text-white/90 drop-shadow-lg sm:text-8xl;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+.projects-comparison-track {
+  @apply col-span-2 h-2 overflow-hidden rounded-full bg-accent-200 dark:bg-white/10;
 }
 
-.projects-card:hover .projects-banner-glyph {
-  transform: scale(1.12) rotate(-4deg);
+.projects-comparison-track span {
+  @apply block h-full rounded-full bg-accent-500 dark:bg-accent-400;
 }
 
-.projects-banner-shine {
-  @apply pointer-events-none absolute inset-0;
-  background: linear-gradient(
-    115deg,
-    transparent 30%,
-    rgb(255 255 255 / 0.25) 48%,
-    transparent 62%
-  );
-  transform: translateX(-120%);
-  transition: transform 0.9s ease;
+.projects-comparison-row:last-child .projects-comparison-track span {
+  @apply bg-accent-700 dark:bg-accent-200;
 }
 
-.projects-card:hover .projects-banner-shine {
-  transform: translateX(120%);
+.projects-image {
+  @apply block w-full bg-gray-100 object-cover object-center md:min-h-56 dark:bg-gray-800;
+  aspect-ratio: 12 / 5;
 }
 
-/* ---- Card body ---- */
 .projects-card-body {
   @apply flex flex-1 flex-col p-6 sm:p-7;
 }
 
-.projects-card--featured .projects-card-body {
-  @apply md:justify-center md:p-10;
+.projects-card--lead .projects-card-body {
+  @apply md:p-9;
 }
 
 .projects-card-title {
   @apply font-display text-2xl font-bold tracking-tight text-gray-900 dark:text-white;
+  overflow-wrap: anywhere;
 }
 
-.projects-card--featured .projects-card-title {
-  @apply text-3xl sm:text-4xl;
+.projects-card--lead .projects-card-title {
+  @apply sm:text-3xl;
 }
 
 .projects-card-description {
-  @apply mt-3 text-[0.95rem] leading-relaxed text-gray-600 dark:text-gray-400;
-}
-
-.projects-card--featured .projects-card-description {
-  @apply max-w-xl text-base sm:text-lg;
+  @apply mt-3 text-sm leading-relaxed text-gray-700 sm:text-base dark:text-gray-300;
 }
 
 .projects-tag-list {
@@ -112,61 +81,25 @@
 }
 
 .projects-tag {
-  @apply inline-block rounded-full px-3 py-1 text-xs font-bold tracking-wide uppercase;
-}
-
-.projects-card--accent .projects-tag {
-  @apply bg-accent-50 text-accent-700 ring-1 ring-accent-200 dark:bg-accent-950/60 dark:text-accent-300 dark:ring-accent-800;
-}
-.projects-card--violet .projects-tag {
-  @apply bg-violet-50 text-violet-700 ring-1 ring-violet-200 dark:bg-violet-950/60 dark:text-violet-300 dark:ring-violet-800;
-}
-.projects-card--fuchsia .projects-tag {
-  @apply bg-fuchsia-50 text-fuchsia-700 ring-1 ring-fuchsia-200 dark:bg-fuchsia-950/60 dark:text-fuchsia-300 dark:ring-fuchsia-800;
-}
-.projects-card--sky .projects-tag {
-  @apply bg-sky-50 text-sky-700 ring-1 ring-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:ring-sky-800;
+  @apply rounded-full bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-700 dark:bg-white/10 dark:text-gray-200;
 }
 
 .projects-links {
-  @apply mt-auto flex flex-wrap gap-3 pt-6;
+  @apply mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-5;
 }
 
 .projects-link {
-  @apply inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold transition-all duration-300;
+  @apply inline-flex min-h-9 items-center gap-1 rounded-sm text-sm font-bold text-accent-700 underline-offset-4 hover:underline dark:text-accent-300;
 }
 
-.projects-card--accent .projects-link {
-  @apply bg-accent-600/10 text-accent-700 hover:bg-accent-600 hover:text-white hover:shadow-lg hover:shadow-accent-600/30 dark:bg-accent-500/15 dark:text-accent-300 dark:hover:bg-accent-500 dark:hover:text-white;
-}
-.projects-card--violet .projects-link {
-  @apply bg-violet-600/10 text-violet-700 hover:bg-violet-600 hover:text-white hover:shadow-lg hover:shadow-violet-600/30 dark:bg-violet-500/15 dark:text-violet-300 dark:hover:bg-violet-500 dark:hover:text-white;
-}
-.projects-card--fuchsia .projects-link {
-  @apply bg-fuchsia-600/10 text-fuchsia-700 hover:bg-fuchsia-600 hover:text-white hover:shadow-lg hover:shadow-fuchsia-600/30 dark:bg-fuchsia-500/15 dark:text-fuchsia-300 dark:hover:bg-fuchsia-500 dark:hover:text-white;
-}
-.projects-card--sky .projects-link {
-  @apply bg-sky-600/10 text-sky-700 hover:bg-sky-600 hover:text-white hover:shadow-lg hover:shadow-sky-600/30 dark:bg-sky-500/15 dark:text-sky-300 dark:hover:bg-sky-500 dark:hover:text-white;
+.projects-archive {
+  @apply mt-7;
 }
 
-.projects-link-arrow {
-  @apply inline-block transition-transform duration-300;
+.projects-archive-toggle {
+  @apply w-fit cursor-pointer rounded-xl border border-gray-200 px-4 py-3 text-sm font-semibold text-gray-800 hover:border-accent-400 dark:border-white/15 dark:text-gray-200 dark:hover:border-accent-400;
 }
 
-.projects-link:hover .projects-link-arrow {
-  transform: translateX(3px);
-}
-
-/* Card hover glow */
-.projects-card--accent:hover {
-  @apply border-accent-300 shadow-2xl shadow-accent-600/20 dark:border-accent-600/60 dark:shadow-accent-900/50;
-}
-.projects-card--violet:hover {
-  @apply border-violet-300 shadow-2xl shadow-violet-600/20 dark:border-violet-600/60 dark:shadow-violet-900/50;
-}
-.projects-card--fuchsia:hover {
-  @apply border-fuchsia-300 shadow-2xl shadow-fuchsia-600/20 dark:border-fuchsia-600/60 dark:shadow-fuchsia-900/50;
-}
-.projects-card--sky:hover {
-  @apply border-sky-300 shadow-2xl shadow-sky-600/20 dark:border-sky-600/60 dark:shadow-sky-900/50;
+.projects-archive-grid {
+  @apply mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3;
 }

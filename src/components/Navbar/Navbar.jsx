@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import NavBrand from './NavBrand'
 import NavLinks from './NavLinks'
 import MobileMenuButton from './MobileMenuButton'
@@ -10,17 +10,22 @@ import './Navbar.css'
 
 const DESKTOP_MEDIA_QUERY = '(min-width: 48rem)'
 const SCROLL_THRESHOLD = 8
+const ACTIVE_SECTION_OFFSET = 120
 
 function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('#home')
   const { theme, toggleTheme } = useTheme()
+  const menuButton = useRef(null)
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false)
 
-  const handleNavigate = () => {
-    closeMobileMenu()
+  const handleMenuKeyDown = (event) => {
+    if (event.key === 'Escape' && isMobileMenuOpen) {
+      closeMobileMenu()
+      menuButton.current?.focus()
+    }
   }
 
   useEffect(() => {
@@ -37,45 +42,33 @@ function Navbar() {
   }, [])
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > SCROLL_THRESHOLD)
-    }
-
-    handleScroll()
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  useEffect(() => {
     const sections = NAV_LINKS.map(({ href }) =>
-      document.getElementById(href.replace('#', '')),
+      document.getElementById(href.slice(1)),
     ).filter(Boolean)
 
-    if (sections.length === 0) return undefined
+    const updateScrollPosition = () => {
+      setIsScrolled(window.scrollY > SCROLL_THRESHOLD)
+      const active = sections.findLast((section) => section.getBoundingClientRect().top <= ACTIVE_SECTION_OFFSET)
+      setActiveSection(active ? `#${active.id}` : '#home')
+    }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(`#${entry.target.id}`)
-          }
-        })
-      },
-      { rootMargin: '-40% 0px -55% 0px' },
-    )
-
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
+    updateScrollPosition()
+    window.addEventListener('scroll', updateScrollPosition, { passive: true })
+    window.addEventListener('resize', updateScrollPosition)
+    return () => {
+      window.removeEventListener('scroll', updateScrollPosition)
+      window.removeEventListener('resize', updateScrollPosition)
+    }
   }, [])
 
   return (
     <header className={`navbar-header${isScrolled ? ' navbar-header--scrolled' : ''}`}>
       <div className="navbar-float">
-        <nav className="navbar-pill" aria-label="Primary">
-          <NavBrand onNavigate={handleNavigate} />
+        <nav className="navbar-pill" aria-label="Primary" onKeyDown={handleMenuKeyDown}>
+          <NavBrand onNavigate={closeMobileMenu} />
 
           <NavLinks
-            onNavigate={handleNavigate}
+            onNavigate={closeMobileMenu}
             className="navbar-links--desktop"
             activeHref={activeSection}
           />
@@ -83,17 +76,18 @@ function Navbar() {
           <div className="navbar-actions">
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
             <MobileMenuButton
+              ref={menuButton}
               isOpen={isMobileMenuOpen}
               onToggle={() => setIsMobileMenuOpen((prev) => !prev)}
             />
           </div>
-        </nav>
 
-        <MobileMenu
-          isOpen={isMobileMenuOpen}
-          onNavigate={handleNavigate}
-          activeHref={activeSection}
-        />
+          <MobileMenu
+            isOpen={isMobileMenuOpen}
+            onNavigate={closeMobileMenu}
+            activeHref={activeSection}
+          />
+        </nav>
       </div>
     </header>
   )

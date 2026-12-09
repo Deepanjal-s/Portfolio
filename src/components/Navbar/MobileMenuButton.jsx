@@ -1,6 +1,7 @@
-function MobileMenuButton({ isOpen, onToggle }) {
+function MobileMenuButton({ isOpen, onToggle, ref }) {
   return (
     <button
+      ref={ref}
       type="button"
       onClick={onToggle}
       aria-expanded={isOpen}

@@ -58,9 +58,18 @@ function CaseStudy({ study, delay }) {
           <li key={m}>{m}</li>
         ))}
       </ol>
-      <a className="services-card-cta" href={study.href} target="_blank" rel="noreferrer">
-        {study.hrefLabel || 'Full write-up and data'}
-      </a>
+      {study.portfolioHref ? (
+        <>
+          <a className="services-card-cta" href={study.portfolioHref}>Read the case study</a>
+          <a className="services-card-sample" href={study.href} target="_blank" rel="noreferrer">
+            Benchmark results
+          </a>
+        </>
+      ) : (
+        <a className="services-card-cta" href={study.href} target="_blank" rel="noreferrer">
+          {study.hrefLabel || 'Full write-up and data'}
+        </a>
+      )}
       {study.links?.map((l) => (
         <a key={l.href} className="services-card-sample" href={l.href} target="_blank" rel="noreferrer">
           {l.label} →
@@ -75,7 +84,6 @@ function Services() {
   return (
     <section id="services" className="services-section" aria-labelledby="services-heading">
       <SectionHeader
-        index="05"
         eyebrow={eyebrow}
         title={title}
         description={description}

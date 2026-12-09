@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react'
 import Navbar from '../components/Navbar'
 import About from '../components/About'
 import Hero from '../components/Hero'
@@ -9,20 +10,28 @@ import Contact from '../components/Contact'
 import Footer from '../components/Footer'
 
 function Home() {
+  useLayoutEffect(() => {
+    // A direct hash link can arrive before React renders its target.
+    const anchor = document.getElementById(window.location.hash.slice(1))
+    anchor?.scrollIntoView({ behavior: 'instant' })
+  }, [])
 
-    return ( 
-        <>
-            <Navbar />
-            <Hero />
-            <About />
-            <Skills />
-            <Projects />
-            <Achievements />
-            <Services />
-            <Contact />
-            <Footer />
-        </>
-    )
+  return (
+    <>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <Navbar />
+      <main id="main-content" tabIndex={-1}>
+        <Hero />
+        <Projects />
+        <About />
+        <Skills />
+        <Achievements />
+        <Contact />
+        <Services />
+      </main>
+      <Footer />
+    </>
+  )
 }
 
-export default Home;
+export default Home
