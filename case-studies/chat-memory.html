@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fixing Chat Memory Retrieval | Deepanjal Shukla</title>
+    <meta name="description" content="How I diagnosed a ranking problem in AI Chat Memory and improved all-evidence recall from 28% to 61% at a 4k-token budget." />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Fixing Chat Memory Retrieval | Deepanjal Shukla" />
+    <meta property="og:description" content="A PostgreSQL ranking diagnosis, a BM25 fix, and a retrieval regression test measured on 479 LongMemEval questions." />
+    <meta property="og:url" content="https://portfolio-alpha-nine-0b6a1mvm9h.vercel.app/case-studies/chat-memory.html" />
+    <meta property="og:image" content="https://portfolio-alpha-nine-0b6a1mvm9h.vercel.app/portfolio-share.jpg" />
+    <meta property="og:image:alt" content="Deepanjal Shukla, AI retrieval and full-stack engineering, NIT Sikkim CSE class of 2028" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://portfolio-alpha-nine-0b6a1mvm9h.vercel.app/case-studies/chat-memory.html" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/case-study.css" />
+    <script>
+      try {
+        const theme = localStorage.getItem("theme-choice");
+        const dark = theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="study-nav">
+      <a href="/">Deepanjal Shukla</a>
+      <a href="/#projects"><span aria-hidden="true">←</span> Selected Work</a>
+    </header>
+    <main id="main-content" class="study-main" tabindex="-1">
+      <article>
+        <header class="study-intro">
+          <p class="study-kicker">AI Chat Memory case study</p>
+          <h1>Fixing chat memory retrieval</h1>
+          <p class="study-lead">
+            I used memory-recall-bench to find out why a searchable chat archive missed relevant messages.
+            Re-ranking the same candidates with BM25 more than doubled all-evidence recall at a 4k-token budget.
+          </p>
+
+          <dl class="study-results">
+            <div>
+              <dt>All evidence retrieved</dt>
+              <dd>28% → 61%</dd>
+            </div>
+            <div>
+              <dt>Any evidence retrieved</dt>
+              <dd>56% → 85%</dd>
+            </div>
+            <div>
+              <dt>LongMemEval questions</dt>
+              <dd>479</dd>
+            </div>
+          </dl>
+          <p class="study-caption">Both recall comparisons use the same 4k-token context budget.</p>
+        </header>
+
+        <section class="study-section" aria-labelledby="problem">
+          <h2 id="problem">Why the archive lost relevant messages</h2>
+          <p>
+            The Next.js app used PostgreSQL’s <code>ts_rank_cd</code> plus a flat bonus for matching all terms.
+            Without inverse document frequency, common terms could outrank the rarer terms that made a message relevant.
+            The evidence sometimes sat below the cutoff even when PostgreSQL had found it.
+          </p>
+        </section>
+
+        <section class="study-section" aria-labelledby="fix">
+          <h2 id="fix">How I changed the ranking</h2>
+          <p>
+            I kept PostgreSQL candidate selection and used BM25 to sort the candidates, calculating document frequencies
+            with the same search filters. I ran the app’s import and search pipeline against LongMemEval before and after
+            the change, with the same rules for recent messages and context size.
+          </p>
+          <p>
+            At 4k tokens, 163 questions gained their full set of evidence and eight lost it. These figures measure
+            what made it into the model’s context. The benchmark reports judged answer accuracy in a separate experiment.
+          </p>
+        </section>
+
+        <section class="study-section" aria-labelledby="regression">
+          <h2 id="regression">How I tested for regressions</h2>
+          <p>
+            I added a retrieval test to GitHub Actions. It checks that evidence recall stays above a threshold on a fixed
+            slice of LongMemEval. After the BM25 change, the sample audit found that 153 of 188 misses came from evidence
+            ranking too low. An optional on-device cross-encoder raised all-evidence recall from 60.8% to 70.1% at 4k,
+            with a median search time of 3.3 seconds on a laptop CPU.
+          </p>
+        </section>
+
+        <nav class="study-links" aria-label="Case study materials">
+          <a href="/sample-audit.html">Open the sample audit</a>
+          <a href="https://github.com/Deepanjal-s/memory-recall-bench/tree/main/results#case-study-finding-and-fixing-a-ranking-bug-in-a-real-app">See benchmark results</a>
+          <a href="https://github.com/Deepanjal-s/ai-chat-memory">View the source</a>
+          <a href="https://github.com/Deepanjal-s/ai-chat-memory/blob/main/.github/workflows/ci.yml">View the CI workflow</a>
+        </nav>
+      </article>
+    </main>
+  </body>
+</html>

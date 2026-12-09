@@ -27,7 +27,6 @@ function Skills() {
     >
       <div className="skills-orb skills-orb--one" aria-hidden="true" />
       <SectionHeader
-        index="02"
         eyebrow={eyebrow}
         title={title}
         description={description}

@@ -38,7 +38,6 @@ function About() {
     <section id="about" className="about-section" aria-labelledby="about-heading">
       <div className="about-orb about-orb--one" aria-hidden="true" />
       <SectionHeader
-        index="01"
         eyebrow={eyebrow}
         title={title}
         headingId="about-heading"

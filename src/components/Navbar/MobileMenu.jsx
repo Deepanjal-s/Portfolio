@@ -1,11 +1,10 @@
 import NavLinks from './NavLinks'
 
 function MobileMenu({ isOpen, onNavigate, activeHref = '' }) {
-  if (!isOpen) return null
-
   return (
     <div
       id="mobile-menu"
+      hidden={!isOpen}
       className="navbar-mobile-menu"
     >
       <NavLinks

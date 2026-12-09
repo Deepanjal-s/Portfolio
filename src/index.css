@@ -21,9 +21,17 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+#main-content {
+  overflow-x: clip;
+}
+
 /* Keep anchored sections clear of the floating pill navbar */
 section[id] {
   scroll-margin-top: 6.5rem;
+}
+
+.skip-link {
+  @apply fixed top-4 left-4 z-[100] -translate-y-[200%] rounded-lg bg-white px-4 py-2 font-semibold text-accent-800 shadow-lg focus:translate-y-0 dark:bg-gray-900 dark:text-accent-200;
 }
 
 ::selection {
@@ -45,7 +53,8 @@ section[id] {
   will-change: opacity, transform;
 }
 
-.reveal.is-visible {
+.reveal.is-visible,
+.reveal:focus-within {
   opacity: 1;
   transform: translateY(0);
 }

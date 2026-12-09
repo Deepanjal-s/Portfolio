@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 function ContactMethodIcon({ icon }) {
   switch (icon) {
     case 'email':
@@ -19,6 +21,17 @@ function ContactMethodIcon({ icon }) {
 }
 
 function ContactInfo({ availability, methods }) {
+  const [copyStatus, setCopyStatus] = useState('')
+
+  const copyEmail = async (email) => {
+    try {
+      await navigator.clipboard.writeText(email)
+      setCopyStatus('Email address copied.')
+    } catch {
+      setCopyStatus('Copy failed. You can select the email address above.')
+    }
+  }
+
   const methodItems = methods.map((method) => (
     <li key={method.id} className="contact-method">
       <span className="contact-method-icon-wrap" aria-hidden="true">
@@ -32,6 +45,14 @@ function ContactInfo({ availability, methods }) {
           </a>
         ) : (
           <p className="contact-method-value">{method.value}</p>
+        )}
+        {method.id === 'email' && (
+          <>
+            <button type="button" className="contact-copy" onClick={() => copyEmail(method.value)}>
+              Copy email
+            </button>
+            <p className="contact-copy-status" role="status">{copyStatus}</p>
+          </>
         )}
       </div>
     </li>

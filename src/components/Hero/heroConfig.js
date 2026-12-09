@@ -1,13 +1,12 @@
-
 export const HERO_CONTENT = {
-  greeting: "Hi, I'm",
   name: 'Deepanjal Shukla',
   role: 'CSE Undergraduate · NIT Sikkim ’28',
-  tagline: 'Building useful web applications',
-  description:
-    'I build learning platforms, ordering workflows, and backend systems with React, Node.js, and Python. Seeking software engineering internships while strengthening DSA in C/C++.',
+  tagline: 'I build and evaluate AI retrieval systems and full-stack applications.',
+  availability: 'Open to software engineering internships.',
   profileImage: {
-    src: '/Deepanjal.jpg',
+    src: '/deepanjal-portrait.webp',
+    width: 768,
+    height: 940,
     alt: 'Deepanjal Shukla',
     initials: 'DS',
   },
@@ -15,15 +14,15 @@ export const HERO_CONTENT = {
 
 export const HERO_CTAS = [
   {
-    label: 'Download Resume',
-    href: '/Deepanjal_shukla_Resume.pdf',
+    label: 'View Selected Work',
+    href: '#projects',
     variant: 'primary',
-    download: 'Deepanjal_Shukla_Resume.pdf'
   },
   {
-    label: 'View My Work',
-    href: '#projects',
+    label: 'Download Résumé',
+    href: '/Deepanjal_shukla_Resume.pdf',
     variant: 'secondary',
+    download: 'Deepanjal_Shukla_Resume.pdf',
   },
 ]
 

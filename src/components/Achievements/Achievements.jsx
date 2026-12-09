@@ -29,7 +29,6 @@ function Achievements() {
     >
       <div className="achievements-orb achievements-orb--one" aria-hidden="true" />
       <SectionHeader
-        index="04"
         eyebrow={eyebrow}
         title={title}
         description={description}

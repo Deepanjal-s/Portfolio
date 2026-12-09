@@ -1,6 +1,6 @@
 # Deepanjal Shukla — Developer Portfolio
 
-A responsive single-page developer portfolio built with **React** and **Tailwind CSS**. It showcases my work, skills, achievements, and contact information as a third-year Computer Science student at the National Institute of Technology Sikkim.
+A developer portfolio built with **React**, **Vite**, and **Tailwind CSS**, featuring my work in AI retrieval evaluation and full-stack engineering as a Computer Science student at NIT Sikkim (class of 2028).
 
 ## Live Demo
 
@@ -11,9 +11,11 @@ A responsive single-page developer portfolio built with **React** and **Tailwind
 - **Hero** — Introduction, profile image, resume CTA, and social links
 - **About** — Background, education focus, skills summary, interests, and career goals
 - **Skills** — Technologies grouped by category (Frontend, Backend, Languages, Tools)
-- **Projects** — Reusable project cards with tech stack and links
+- **Projects** — Three featured projects with benchmark visuals and a screenshot, followed by a collapsible project archive
+- **Case study** — Standalone write-up on the AI Chat Memory ranking fix and regression test
 - **Achievements** — Timeline layout with photos inside each card
-- **Contact** — Email/location info, social links, and a mailto contact form
+- **Contact** — Direct email and copy-to-clipboard, location, and social links
+- **Work with me** — Freelance packages for retrieval audits and AI feature development
 - **Footer** — Quick navigation, contact details, social icons, and back-to-top link
 - **Responsive navbar** — Sticky header with mobile menu
 
@@ -66,15 +68,16 @@ npm run lint
 
 ```
 Portfolio/
+├── case-studies/              # Standalone HTML case studies
 ├── public/                    # Static assets served as-is
 │   ├── achievements/          # Achievement photos
-│   ├── Deepanjal.jpg              # Hero profile image
+│   ├── deepanjal-portrait.webp  # Hero profile image
 │   └── Deepanjal_shukla_Resume.pdf               # Resume download
 ├── src/
 │   ├── components/
 │   │   ├── About/               # About section + aboutConfig.js
 │   │   ├── Achievements/        # Timeline achievements + achievementsConfig.js
-│   │   ├── Contact/             # Contact form + contactConfig.js
+│   │   ├── Contact/             # Contact details + contactConfig.js
 │   │   ├── Footer/              # Footer + footerConfig.js
 │   │   ├── Hero/                # Hero section + heroConfig.js
 │   │   ├── Navbar/              # Navigation + navConfig.js
@@ -100,7 +103,7 @@ Content is separated from UI in `*Config.js` files. Update these to change text,
 | `src/components/Skills/skillsConfig.js` | Skill categories and tags |
 | `src/components/projects/projectsConfig.js` | Project titles, descriptions, tech, links |
 | `src/components/Achievements/achievementsConfig.js` | Achievements, highlights, images |
-| `src/components/Contact/contactConfig.js` | Email, location, form labels |
+| `src/components/Contact/contactConfig.js` | Email, location, social links |
 | `src/components/Footer/footerConfig.js` | Footer tagline and contact info |
 | `src/components/Navbar/navConfig.js` | Navigation links |
 
@@ -110,7 +113,9 @@ Place files in the `public/` folder:
 
 | Path | Used for |
 |---|---|
-| `public/Deepanjal.jpg` | Hero profile photo |
+| `public/deepanjal-portrait.webp` | Hero profile photo |
+| `public/portfolio-share.jpg` | Social link preview |
+| `public/wdc-learning-portal.webp` | WDC project screenshot |
 | `public/Deepanjal_shukla_Resume.pdf` | Resume download button |
 | `public/achievements/Isih.jpg` | SIH achievement photo |
 | `public/achievements/AlgoUni.jpg` | AlgoUniversity achievement photo |

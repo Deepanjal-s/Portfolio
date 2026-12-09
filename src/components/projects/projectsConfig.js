@@ -1,17 +1,24 @@
 export const PROJECTS_CONTENT = {
-  eyebrow: 'Projects',
   title: 'Selected Work',
   description:
-    'Practical projects across full-stack development, backend systems, and interactive learning. Explore the code, setup guides, and current limitations in each repository.',
+    'AI retrieval experiments, a searchable chat archive, and a full-stack learning portal.',
   items: [
     {
       id: 'memory-recall-bench',
       title: 'memory-recall-bench',
+      featured: true,
       description:
-        'An open benchmark for chat-assistant memory: does the fact the model needs reach its context? Evaluated on all 479 LongMemEval questions on free Kaggle GPUs. Findings: 4x more context gave no better answers; a cross-encoder re-ranker did (59% → 65% accuracy). Ships a CLI, an HTML audit report and a GitHub Action that fails CI when retrieval regresses.',
+        'I built an open benchmark to test whether chat assistants retrieve the evidence they need and answer correctly. Across 479 LongMemEval questions, widening context alone left accuracy flat. The best tested setup used a cross-encoder re-ranker.',
+      comparison: {
+        label: 'Judged answer accuracy',
+        results: [
+          { label: 'Hybrid baseline · 4k tokens', value: 59.1 },
+          { label: 'Cross-encoder re-rank · 8k tokens', value: 64.9 },
+        ],
+      },
       tech: ['Python', 'PyTorch', 'Transformers', 'GitHub Actions'],
       links: [
-        { label: 'Results', href: 'https://github.com/Deepanjal-s/memory-recall-bench/tree/main/results' },
+        { label: 'Benchmark results', href: 'https://github.com/Deepanjal-s/memory-recall-bench/tree/main/results#re-ranking-precision-at-small-budgets-all-479-kaggle-gpu' },
         { label: 'Source', href: 'https://github.com/Deepanjal-s/memory-recall-bench' },
         { label: 'Sample audit', href: '/sample-audit.html' },
       ],
@@ -19,12 +26,20 @@ export const PROJECTS_CONTENT = {
     {
       id: 'ai-chat-memory',
       title: 'AI Chat Memory',
+      featured: true,
       description:
-        'A self-hosted searchable archive of chat history with source-message citations. Combines PostgreSQL keyword retrieval, optional embeddings and re-ranking. Published benchmark results document retrieval gains, latency trade-offs and negative findings.',
+        'I built a self-hosted chat archive with source-message citations, then used the benchmark to diagnose a ranking problem. BM25 more than doubled the share of questions with all evidence in context at the same 4k-token budget.',
+      comparison: {
+        label: 'All-evidence recall · 4k tokens',
+        results: [
+          { label: 'PostgreSQL baseline', value: 28 },
+          { label: 'BM25 re-rank', value: 61 },
+        ],
+      },
       tech: ['TypeScript', 'PostgreSQL', 'BM25', 'RAG'],
       links: [
+        { label: 'Read the case study', href: '/case-studies/chat-memory.html' },
         { label: 'Source & setup', href: 'https://github.com/Deepanjal-s/ai-chat-memory' },
-        { label: 'Evaluation results', href: 'https://github.com/Deepanjal-s/memory-recall-bench/tree/main/results' },
       ],
     },
     {
@@ -60,8 +75,15 @@ export const PROJECTS_CONTENT = {
     {
       id: 'wdc-portal',
       title: 'WDC Learning Portal',
+      featured: true,
       description:
-        'A learning and recruitment preparation portal for students. Combines account authentication, a UI/UX roadmap, curated resources, tasks, and completion tracking. Includes protected content-management APIs; a dedicated admin interface is not yet included.',
+        'A full-stack portal for NIT Sikkim’s Web Development Cell. Students can follow a UI/UX roadmap, access curated resources, and track completed tasks as they prepare for recruitment.',
+      image: {
+        src: '/wdc-learning-portal.webp',
+        alt: 'WDC Learning Portal welcome and sign-in screen',
+        width: 1200,
+        height: 500,
+      },
       tech: ['React', 'Node.js', 'Express', 'MongoDB'],
       links: [
         { label: 'Live site', href: 'https://wdc-learning-portal.vercel.app/' },

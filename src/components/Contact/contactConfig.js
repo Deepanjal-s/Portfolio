@@ -2,9 +2,9 @@ import { HERO_SOCIALS } from '../Hero/heroConfig'
 
 export const CONTACT_CONTENT = {
   eyebrow: 'Contact',
-  title: 'Get In Touch',
+  title: 'Get in touch',
   description:
-    'Have a project idea, internship opportunity, or just want to connect? I would love to hear from you.',
+    'For internship opportunities and collaborations, reach me by email or LinkedIn.',
   availability:
     'Open to software engineering internships and project collaborations.',
   methods: [
@@ -23,17 +23,8 @@ export const CONTACT_CONTENT = {
       icon: 'location',
     },
   ],
-  form: {
-    nameLabel: 'Your Name',
-    namePlaceholder: 'John Doe',
-    emailLabel: 'Your Email',
-    emailPlaceholder: 'john@example.com',
-    messageLabel: 'Message',
-    messagePlaceholder: 'Tell me about your project or opportunity...',
-    submitLabel: 'Open Email Draft',
-  },
   socials: {
     title: 'Connect with me',
-    items: HERO_SOCIALS,
+    items: HERO_SOCIALS.filter(({ icon }) => icon !== 'email'),
   },
 }

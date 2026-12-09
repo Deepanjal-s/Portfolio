@@ -10,7 +10,7 @@ function NavLinks({ onNavigate, className = '', activeHref = '' }) {
             <a
               href={href}
               onClick={onNavigate}
-              aria-current={isActive ? 'page' : undefined}
+              aria-current={isActive ? 'location' : undefined}
               className={`navbar-link${isActive ? ' navbar-link--active' : ''}`}
             >
               {label}

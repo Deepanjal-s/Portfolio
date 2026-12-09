@@ -1,8 +1,8 @@
 export const SERVICES_CONTENT = {
   eyebrow: 'Work with me',
-  title: 'Your chatbot forgets things. I measure why, then fix it.',
+  title: 'AI retrieval and development services',
   description:
-    'Fixed-scope, remote work for teams building chat assistants, RAG search or AI features. Every job ends with before/after numbers on your own data, not a demo.',
+    'Fixed-scope, remote work for teams building chat assistants, retrieval-augmented search, or AI features. Each project includes measurements on your data.',
   availability: 'Booking from 10 December 2026',
   offer: 'First two clients: 30% off in exchange for a public case study.',
   email: 'deepanjalshukla720@gmail.com',
@@ -59,6 +59,7 @@ export const SERVICES_CONTENT = {
 export const CASE_STUDIES = [
   {
     id: 'ai-chat-memory',
+    portfolioHref: '/case-studies/chat-memory.html',
     title: 'A chat app that kept losing the answer',
     context: 'Next.js + PostgreSQL chat assistant with long-term memory (ai-chat-memory).',
     problem:
