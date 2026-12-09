@@ -17,6 +17,37 @@ export const PROJECTS_CONTENT = {
       ],
     },
     {
+      id: 'ai-chat-memory',
+      title: 'AI Chat Memory',
+      description:
+        'A self-hosted searchable archive of chat history with source-message citations. Combines PostgreSQL keyword retrieval, optional embeddings and re-ranking. Published benchmark results document retrieval gains, latency trade-offs and negative findings.',
+      tech: ['TypeScript', 'PostgreSQL', 'BM25', 'RAG'],
+      links: [
+        { label: 'Source & setup', href: 'https://github.com/Deepanjal-s/ai-chat-memory' },
+        { label: 'Evaluation results', href: 'https://github.com/Deepanjal-s/memory-recall-bench/tree/main/results' },
+      ],
+    },
+    {
+      id: 'documind',
+      title: 'DocuMind Study Assistant',
+      description:
+        'A document-question-answering prototype with hybrid retrieval, page citations, quizzes and flashcards. Includes sample notes, offline retrieval fallback and documented tests. Generated answers still require verification against the sources.',
+      tech: ['Python', 'Streamlit', 'Gemini', 'RAG'],
+      links: [
+        { label: 'Source & demo guide', href: 'https://github.com/Deepanjal-s/documind-rag-study-assistant' },
+      ],
+    },
+    {
+      id: 'saarthi',
+      title: 'Saarthi Personal AI Agent',
+      description:
+        'A Python agent prototype using Gemini function calling and SQLite for tasks, notes, expenses and memory. Exposes tool-call traces; external calendar integration and desktop notifications remain future work.',
+      tech: ['Python', 'Streamlit', 'SQLite', 'Gemini'],
+      links: [
+        { label: 'Source & setup', href: 'https://github.com/Deepanjal-s/saarthi-personal-ai-agent' },
+      ],
+    },
+    {
       id: 'solar-cycle-25',
       title: 'Solar Cycle 25 forecast',
       description:
