@@ -12,17 +12,17 @@ export const SKILLS_CONTENT = {
     {
       id: 'backend',
       title: 'Backend',
-      skills: ['Node.js', 'Express.js', 'MongoDB', 'REST APIs'],
+      skills: ['Node.js', 'Express.js', 'FastAPI', 'REST APIs', 'PostgreSQL', 'MongoDB'],
     },
     {
       id: 'languages',
       title: 'Languages',
-      skills: ['C', 'C++', 'Python', 'SQL'],
+      skills: ['C', 'C++', 'Python', 'TypeScript', 'SQL'],
     },
     {
       id: 'tools',
       title: 'Tools & Design',
-      skills: ['Git', 'GitHub', 'Figma', 'VS Code'],
+      skills: ['Git', 'GitHub Actions', 'Linux', 'Docker', 'pytest', 'Figma', 'VS Code', 'Claude Code', 'Codex'],
     },
   ],
 }
