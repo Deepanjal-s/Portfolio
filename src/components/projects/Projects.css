@@ -46,7 +46,11 @@
   @apply block h-full rounded-full bg-accent-500 dark:bg-accent-400;
 }
 
-.projects-comparison-row:last-child .projects-comparison-track span {
+.projects-comparison-row:nth-child(odd):not(:first-child) {
+  @apply mt-6;
+}
+
+.projects-comparison-row:nth-child(even) .projects-comparison-track span {
   @apply bg-accent-700 dark:bg-accent-200;
 }
 

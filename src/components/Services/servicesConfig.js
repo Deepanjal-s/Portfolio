@@ -50,7 +50,7 @@ export const SERVICES_CONTENT = {
         'Cost and latency estimate per request',
         'Tests and a short handover doc',
       ],
-      proof: 'Open-source evaluation harness with 50 tests, real-library adapters (mem0, LlamaIndex) and CI.',
+      proof: 'Open-source evaluation harness with more than 140 tests, real-library adapters (mem0, LlamaIndex) and CI.',
       proofHref: 'https://github.com/Deepanjal-s/memory-recall-bench',
     },
   ],
@@ -79,6 +79,26 @@ export const CASE_STUDIES = [
     href: 'https://github.com/Deepanjal-s/memory-recall-bench/tree/main/results#case-study-finding-and-fixing-a-ranking-bug-in-a-real-app',
   },
   {
+    id: 'locomo-reversal',
+    title: 'A rule that won on one benchmark and lost on the next',
+    context:
+      'Follow-up on LoCoMo (1,527 questions) with a Qwen3-4B reader and judge. I used AI coding assistants for the code and analysis.',
+    problem:
+      'Keeping only the messages that score close to the best match beat filling an 8k prompt on LongMemEval, 68.3% to 62.0%. Would the same rule win on other data?',
+    method: [
+      'Committed the plan and the prediction before running it',
+      'Ran the same rules with the same reader, judge and 8k budget on LoCoMo',
+      'The prediction was wrong: filling the budget won, 64.4% to 60.2%',
+      'Tested one explanation by shortening the LongMemEval histories from about 122k to 10k tokens: the lead shrank from 6.3 to 1.3 points and did not reverse',
+    ],
+    results: [
+      { value: '+6.3 pts', label: 'keep fewer vs fill, LongMemEval' },
+      { value: '−4.2 pts', label: 'the same rule on LoCoMo' },
+      { value: '134 / 198', label: 'fixed / broken on LoCoMo (p=0.023)' },
+    ],
+    href: 'https://github.com/Deepanjal-s/memory-recall-bench/tree/main/results#december-results-on-context-caps',
+  },
+  {
     id: 'recall-vs-accuracy',
     title: 'More memory, same answers: what actually helped',
     context: 'Open research on LongMemEval with a Qwen3-4B reader and judge on free Kaggle GPUs.',
@@ -91,7 +111,7 @@ export const CASE_STUDIES = [
       'Kept the context mid-sized (8k) instead of widening it',
     ],
     results: [
-      { value: '59.1% → 64.9%', label: 'answer accuracy, best configuration' },
+      { value: '59.1% → 64.9%', label: 'answer accuracy, best setup in this run' },
       { value: '63 / 35', label: 'fixed / broken vs the old setup (p≈0.006)' },
       { value: '+8.4 pts', label: 'all-evidence recall at 4k' },
     ],
@@ -137,5 +157,25 @@ export const CASE_STUDIES = [
     ],
     href: 'https://github.com/arktypeio/arktype/issues/1726',
     hrefLabel: 'See the issue',
+  },
+  {
+    id: 'mealie-9164',
+    title: 'Naming checkboxes for screen readers in mealie',
+    context: 'Open-source contribution to mealie, a self-hosted recipe manager.',
+    problem:
+      'Screen readers got no name for the checkboxes beside ingredients and shopping-list items, so a listener could not tell which item a box belonged to (issue #9159).',
+    method: [
+      'Gave each checkbox a label with the same text its row shows, including the recipe scale',
+      'Found the same gap in two more components and fixed them too',
+      'Wrote tests that mount the real checkbox and fail without the fix',
+      'The maintainers merged the pull request',
+    ],
+    results: [
+      { value: '#9159', label: 'issue fixed' },
+      { value: '4', label: 'components fixed' },
+      { value: '#9164', label: 'merged 28 Nov 2026' },
+    ],
+    href: 'https://github.com/mealie-recipes/mealie/pull/9164',
+    hrefLabel: 'See the pull request',
   },
 ]

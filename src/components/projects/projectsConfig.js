@@ -8,17 +8,19 @@ export const PROJECTS_CONTENT = {
       title: 'memory-recall-bench',
       featured: true,
       description:
-        'I built an open benchmark to test whether chat assistants retrieve the evidence they need and answer correctly. Across 479 LongMemEval questions, widening context alone left accuracy flat. The best tested setup used a cross-encoder re-ranker.',
+        'I built an open benchmark to test whether chat assistants find the evidence they need and answer correctly. On LongMemEval, keeping only the closest matches beat filling the prompt. On a second benchmark, LoCoMo, the same rule lost, so a setting like this needs testing on your own data.',
       comparison: {
-        label: 'Judged answer accuracy',
+        label: 'Correct answers · Qwen3-4B, 8k tokens',
         results: [
-          { label: 'Hybrid baseline · 4k tokens', value: 59.1 },
-          { label: 'Cross-encoder re-rank · 8k tokens', value: 64.9 },
+          { label: 'LongMemEval · fill the budget', value: '62.0' },
+          { label: 'LongMemEval · keep close matches', value: '68.3' },
+          { label: 'LoCoMo · fill the budget', value: '64.4' },
+          { label: 'LoCoMo · keep close matches', value: '60.2' },
         ],
       },
       tech: ['Python', 'PyTorch', 'Transformers', 'GitHub Actions'],
       links: [
-        { label: 'Benchmark results', href: 'https://github.com/Deepanjal-s/memory-recall-bench/tree/main/results#re-ranking-precision-at-small-budgets-all-479-kaggle-gpu' },
+        { label: 'Benchmark results', href: 'https://github.com/Deepanjal-s/memory-recall-bench/tree/main/results#december-results-on-context-caps' },
         { label: 'Source', href: 'https://github.com/Deepanjal-s/memory-recall-bench' },
         { label: 'Sample audit', href: '/sample-audit.html' },
       ],
@@ -40,6 +42,16 @@ export const PROJECTS_CONTENT = {
       links: [
         { label: 'Read the case study', href: '/case-studies/chat-memory.html' },
         { label: 'Source & setup', href: 'https://github.com/Deepanjal-s/ai-chat-memory' },
+      ],
+    },
+    {
+      id: 'threadrecall',
+      title: 'threadrecall',
+      description:
+        'A small memory library for local models. It stores chat messages in SQLite and gives the model a short, dated excerpt instead of filling the prompt. Works from Python, on the command line and as an MCP server.',
+      tech: ['Python', 'SQLite', 'BM25', 'MCP'],
+      links: [
+        { label: 'Source & docs', href: 'https://github.com/Deepanjal-s/threadrecall' },
       ],
     },
     {
